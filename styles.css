@@ -1,0 +1,481 @@
+:root {
+    --primary-color: #01579b;
+    /* Deeper Blue */
+    --secondary-color: #00b0ff;
+    /* Electric Sky Blue */
+    --accent-color: #00e5ff;
+    /* Cyan Accent */
+    --dark-bg: #0f172a;
+    /* Dark Navy Background */
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --text-primary: #1e293b;
+    --text-light: #f8fafc;
+    --gradient-main: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-hover: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 20px 50px rgba(0, 176, 255, 0.25);
+    --radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f0f7ff;
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(at 10% 10%, rgba(0, 176, 255, 0.1) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(1, 87, 155, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- Hero Section Power --- */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, #0d47a1, #039be5);
+    color: white;
+    padding: 60px 0 100px;
+    /* Reduced vertical padding */
+    text-align: center;
+    overflow: hidden;
+    border-radius: 0 0 50px 50px;
+    /* Softer, cleaner curve instead of harsh polygon */
+    box-shadow: 0 10px 30px rgba(1, 87, 155, 0.4);
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    animation: rotateBg 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateBg {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.profile-header {
+    position: relative;
+    z-index: 2;
+    animation: zoomIn 0.8s ease-out;
+}
+
+.name {
+    font-size: 3rem;
+    /* Reduced from 4.5rem */
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: white;
+    /* Removing gradient text for better readability on blue */
+    background: none;
+    -webkit-text-fill-color: white;
+}
+
+.title {
+    font-size: 1.8rem;
+    font-weight: 400;
+    opacity: 0.95;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.contact-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.badge:hover {
+    background: white;
+    color: var(--primary-color);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Main Content Cards --- */
+main {
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 80px;
+}
+
+.section-full {
+    margin-bottom: 80px;
+}
+
+.info-grid {
+    display: grid;
+    /* Lowered min width from 380px to 300px to allow 2 columns on tablets/smaller laptops */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 0;
+    width: 60px;
+    height: 6px;
+    background: var(--gradient-main);
+    border-radius: 20px;
+}
+
+.card,
+.card-wide,
+.course-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    backdrop-filter: blur(20px);
+}
+
+/* 3D Hover Effect Base Styles */
+.card:hover,
+.card-wide:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--secondary-color);
+}
+
+/* Personal Info List */
+.personal-info ul li {
+    padding: 15px 0;
+    font-size: 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.personal-info strong {
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+/* Timeline Modern */
+.timeline-item {
+    border-right: 3px solid #e0e0e0;
+    padding-right: 30px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    background: var(--secondary-color);
+    border: 4px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(0, 176, 255, 0.2);
+}
+
+.timeline-item h3 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+}
+
+.highlight {
+    font-weight: 600;
+    color: #546e7a;
+    margin-top: 5px;
+}
+
+/* Experience */
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.exp-header h3 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+}
+
+.company {
+    background: var(--gradient-main);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(1, 87, 155, 0.3);
+}
+
+/* Courses Grid Power */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.course-card {
+    text-align: center;
+    padding: 35px 25px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-main);
+    transition: height 0.4s ease;
+    z-index: -1;
+}
+
+.course-card:hover::before {
+    height: 100%;
+}
+
+.course-card:hover h3,
+.course-card:hover p,
+.course-card:hover .icon {
+    color: white !important;
+}
+
+.course-card:hover span {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.course-card .icon {
+    font-size: 3rem;
+    background: -webkit-linear-gradient(var(--primary-color), var(--secondary-color));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    transition: all 0.4s;
+}
+
+/* Skills Bars */
+.skill-bar {
+    margin-bottom: 25px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.progress {
+    width: 100%;
+    height: 14px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.bar {
+    height: 100%;
+    background: var(--gradient-main);
+    border-radius: 20px;
+    position: relative;
+    width: 0;
+    /* Animate to width */
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Languages */
+.lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+.badg-lang {
+    background: var(--secondary-color);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+    background: #0d1b2a;
+    color: white;
+    text-align: center;
+    padding: 60px;
+    position: relative;
+}
+
+footer p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+/* Responsive Design Fixes */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-section {
+        padding: 40px 0 60px;
+        border-radius: 0 0 30px 30px;
+        /* Removing any leftover clip-path if present in other rules */
+        clip-path: none;
+    }
+
+    .name {
+        font-size: 2rem;
+        /* Much smaller for phones */
+        margin-bottom: 5px;
+    }
+
+    .title {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+    }
+
+    .contact-badges {
+        flex-direction: column;
+        /* Stack badges on mobile */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .badge {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        /* Force single column */
+        gap: 20px;
+    }
+
+    .courses-grid {
+        grid-template-columns: 1fr;
+        /* Force single column */
+        gap: 20px;
+    }
+
+    .card,
+    .card-wide,
+    .course-card {
+        padding: 20px;
+        /* Reduce padding to save space */
+    }
+
+    .exp-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .exp-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .timeline-item {
+        padding-right: 15px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .name {
+        font-size: 1.8rem;
+    }
+}
+
+/* Utility Animations */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
